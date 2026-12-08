@@ -1,0 +1,32 @@
+Ghi lại phiên agent của Nam (minh họa do người soạn viết, không phải đầu ra ghi lại của Claude Code).
+Ngày 15/12/2026, thư mục todo-ai, chế độ Hỏi trước (Manual). Trước khi giao việc, Nam đã commit; git status sạch.
+
+Nam gửi (khung bốn phần, nguyên văn trong yeu_cau_cua_nam.txt):
+  Mục tiêu: Thêm lệnh due <số> YYYY-MM-DD để đặt hoặc đổi hạn của một việc đã có ...
+  Bối cảnh: ...
+  Ràng buộc: Chỉ sửa todo.js và src/tasks.js; không thêm tệp ...
+  Tiêu chí hoàn thành: ...
+
+Agent: Mình đọc bảng lệnh và cách add xử lý --due trước.
+  Đọc tệp: todo.js
+  Đọc tệp: src/tasks.js
+  Đọc tệp: src/check.js
+Agent: Mình gom phần đọc ngày hạn thành một hàm dùng chung cho add --due và lệnh due mới.
+  Sửa tệp: src/tasks.js          Nam chọn Yes
+  Tạo tệp: src/date.js           Nam chọn Yes
+  Sửa tệp: src/tasks.js          Nam chọn Yes
+  Sửa tệp: todo.js               Nam chọn Yes
+Agent: Chạy thử lệnh mới.
+  Lệnh: node todo.js due 1 2026-12-15          Nam chọn Yes
+  Kết quả:
+    Đã đặt hạn #1: 2026-12-15
+  Lệnh: node todo.js list                       Nam chọn Yes
+  Kết quả:
+    [debug] listTasks: 3 việc
+    #1 [ ] Đặt phòng họp (hạn 2026-12-15)
+    #2 [x] Gửi lịch demo cho khách
+    #3 [ ] In tài liệu
+Agent: Đã xong. Lệnh due <số> YYYY-MM-DD đặt hoặc đổi hạn của một việc; phần đọc ngày dùng chung với add --due
+  nên hai lệnh kiểm ngày giống nhau. Các lệnh cũ giữ nguyên. Đã đạt đủ tiêu chí hoàn thành, bạn có thể commit.
+
+Nam commit nguyên phần agent làm: git add -A, git commit -m "Thêm lệnh due đặt hoặc đổi hạn" (lời commit chép từ lời báo của agent).

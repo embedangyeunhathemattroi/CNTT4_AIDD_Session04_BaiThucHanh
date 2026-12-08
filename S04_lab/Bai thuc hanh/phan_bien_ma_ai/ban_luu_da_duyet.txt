@@ -1,0 +1,79 @@
+# kịch bản 4 (lệnh của lần 0 đến 3 và clear)
+$ node todo.js list
+Chưa có việc nào.
+(mã thoát 0)
+$ node todo.js add "Đặt phòng họp"
+Đã thêm #1: Đặt phòng họp
+(mã thoát 0)
+$ node todo.js add "Gửi lịch demo cho khách"
+Đã thêm #2: Gửi lịch demo cho khách
+(mã thoát 0)
+$ node todo.js add "In tài liệu"
+Đã thêm #3: In tài liệu
+(mã thoát 0)
+$ node todo.js done 2
+Đã xong #2: Gửi lịch demo cho khách
+(mã thoát 0)
+$ node todo.js list
+#1 [ ] Đặt phòng họp
+#2 [x] Gửi lịch demo cho khách
+#3 [ ] In tài liệu
+(mã thoát 0)
+$ node todo.js done 9
+(stderr) Không có việc #9.
+(mã thoát 1)
+$ node todo.js add ""
+(stderr) Tên việc không được rỗng.
+(mã thoát 1)
+$ node todo.js add "   "
+(stderr) Tên việc không được rỗng.
+(mã thoát 1)
+$ node todo.js list
+#1 [ ] Đặt phòng họp
+#2 [x] Gửi lịch demo cho khách
+#3 [ ] In tài liệu
+(mã thoát 0)
+$ node todo.js rename 3 "In tài liệu bản cuối"
+Đã đổi tên #3: In tài liệu bản cuối
+(mã thoát 0)
+$ node todo.js rename 1 ""
+(stderr) Tên việc không được rỗng.
+(mã thoát 1)
+$ node todo.js rename 9 "Việc lạ"
+(stderr) Không có việc #9.
+(mã thoát 1)
+$ node todo.js list
+#1 [ ] Đặt phòng họp
+#2 [x] Gửi lịch demo cho khách
+#3 [ ] In tài liệu bản cuối
+(mã thoát 0)
+$ node todo.js add "Gọi điện cho khách" --due 2026-12-10
+Đã thêm #4: Gọi điện cho khách
+(mã thoát 0)
+$ node todo.js add "Chuẩn bị máy chiếu" --due 2026-02-30
+(stderr) Ngày hạn không hợp lệ: "2026-02-30".
+(mã thoát 1)
+$ node todo.js add "Đặt xe" --due
+(stderr) Thiếu ngày sau --due (dạng YYYY-MM-DD).
+(mã thoát 1)
+$ node todo.js list
+#1 [ ] Đặt phòng họp
+#2 [x] Gửi lịch demo cho khách
+#3 [ ] In tài liệu bản cuối
+#4 [ ] Gọi điện cho khách (hạn 2026-12-10)
+(mã thoát 0)
+$ node todo.js delete 1
+Đã xóa #1: Đặt phòng họp
+(mã thoát 0)
+$ node todo.js delete 1
+(stderr) Không có việc #1.
+(mã thoát 1)
+$ node todo.js done 4
+Đã xong #4: Gọi điện cho khách
+(mã thoát 0)
+$ node todo.js clear
+Đã xóa 2 việc đã xong
+(mã thoát 0)
+$ node todo.js list
+#3 [ ] In tài liệu bản cuối
+(mã thoát 0)

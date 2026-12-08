@@ -1,0 +1,8 @@
+Mục tiêu: Thêm lệnh due <số> YYYY-MM-DD để đặt hoặc đổi hạn của một việc đã có, để chị Linh dời hạn khi khách đổi lịch mà không phải xóa rồi thêm lại việc.
+Bối cảnh: App Todo dòng lệnh theo HOP_DONG.md; bảng lệnh ở todo.js, phần xử lý ở src/tasks.js. Hạn đã có từ lệnh add "<tên>" --due YYYY-MM-DD; list in "(hạn YYYY-MM-DD)" ở cuối dòng. Cả nhóm đang dùng add, list, done, rename, delete, clear hằng ngày. Bộ test của nhóm chạy bằng node ../chay_test.js (32 test, trong đó 5.1 đến 5.4 kiểm lệnh due).
+Ràng buộc: Chỉ sửa todo.js và src/tasks.js; không thêm tệp, không cài gói npm, không sửa HOP_DONG.md. Ngày hạn kiểm như add --due: đúng dạng YYYY-MM-DD và là ngày có thật. Giữ nguyên câu báo và kết quả của mọi lệnh cũ.
+Tiêu chí hoàn thành:
+- node ../chay_test.js: # tests 32, # pass 32, # fail 0.
+- node ../../starter/lenh_cu.js 4 --so ../ban_luu_da_duyet.txt: in "Giống bản lưu", không khác dòng nào.
+- node todo.js due 9 2026-12-15 và node todo.js due 1 2026-02-30: mã thoát 1, list giữ nguyên.
+- git status --short: chỉ có todo.js và src/tasks.js.
